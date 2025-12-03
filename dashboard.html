@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AgriVision — Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page-dashboard">
+  <nav class="topbar">
+    <div class="brand-mini">AgriVision</div>
+    <div class="nav-actions">
+      <button id="logoutBtn" class="btn small">Logout</button>
+    </div>
+  </nav>
+
+  <main class="dashboard-grid">
+    <section class="panel panel-left">
+      <h2>Chat Advisor</h2>
+      <div class="chat" id="chatWindow" aria-live="polite"></div>
+
+      <form id="chatForm" class="chat-form">
+        <input type="text" id="chatInput" placeholder="Ask e.g. 'How much fertilizer for 1 acre of rice?'" />
+        <button class="btn" type="submit">Send</button>
+      </form>
+
+      <details class="panel-help">
+        <summary>Quick tools</summary>
+        <div class="tools">
+          <label>Fertilizer Calculator (NPK)
+            <input id="fert-area" type="number" placeholder="Area (in acres)" step="0.01"/>
+          </label>
+          <select id="fert-crop">
+            <option value="rice">Rice</option>
+            <option value="wheat">Wheat</option>
+            <option value="maize">Maize</option>
+            <option value="tomato">Tomato</option>
+          </select>
+          <button id="calcFert" class="btn small">Calculate</button>
+
+          <hr/>
+
+          <label>Upload leaf image (for future model)</label>
+          <input type="file" id="leafUpload" accept="image/*" />
+          <div id="uploadPreview" class="upload-preview">No image uploaded</div>
+        </div>
+      </details>
+    </section>
+
+    <aside class="panel panel-right">
+      <h2>Live Weather</h2>
+      <div class="weather" id="weatherPanel">
+        <p class="muted">Click "Get Weather" to fetch your current weather (uses browser geolocation).</p>
+        <button id="getWeather" class="btn">Get Weather</button>
+        <div id="weatherResult" class="weather-result"></div>
+      </div>
+
+      <hr/>
+
+      <h3>Project Snapshot</h3>
+      <p>
+        AgriVision integrates edge-AI disease detection, IoT sensors, and a multilingual chatbot to recommend
+        fertilization, watering, and treatment. (Taken from your presentation.) :contentReference[oaicite:1]{index=1}
+      </p>
+    </aside>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
